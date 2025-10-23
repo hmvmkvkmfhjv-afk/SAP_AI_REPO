@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SQL Code Comparator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <style>
+      body {
+        background-color: #111827;
+      }
+      .diff-container div {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .diff-added { background-color: rgba(16, 185, 129, 0.15); border-left: 2px solid #10B981; }
+      .diff-removed { background-color: rgba(239, 68, 68, 0.15); border-left: 2px solid #EF4444; }
+      .diff-added::before { 
+        content: '+'; 
+        color: #10B981;
+        margin-right: 1rem;
+        font-weight: bold;
+      }
+      .diff-removed::before { 
+        content: '-';
+        color: #EF4444;
+        margin-right: 1rem;
+        font-weight: bold;
+       }
+      .diff-common::before { 
+        content: ' ';
+        margin-right: calc(1rem + 8px); /* 1rem + width of +/- */
+        opacity: 0.5;
+      }
+      /* highlight.js overrides to work with diff backgrounds */
+      .diff-container pre, .diff-container code, .diff-container .hljs {
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.26.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+  </body>
+</html>

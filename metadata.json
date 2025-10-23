@@ -1,0 +1,5 @@
+{
+  "name": "SQL Code Comparator",
+  "description": "A web-based tool that uses AI to compare two SQL code snippets and visually highlight the differences.",
+  "requestFramePermissions": []
+}
